@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChrisDrack</title>
+  <style>
+    :root {
+      --primary: #1877f2;
+      --primary-dark: #145dbf;
+      --bg: #f0f2f5;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --text: #050505;
+      --text-muted: #65676b;
+      --border: #dadde1;
+      --danger: #e41e3f;
+      --success: #31a24c;
+      --purple-bubble: #7b2cbf;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --app-wallpaper: none;
+      --chat-wallpaper: none;
+    }
+
+    body.dark-mode {
+      --bg: #18191a;
+      --surface: #242526;
+      --surface-alt: #3a3b3c;
+      --text: #e4e6eb;
+      --text-muted: #b0b3b8;
+      --border: #3e4042;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: var(--app-wallpaper);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.8; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn-pill { border-radius: 999px; padding: 12px 20px; width: 100%; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--primary); }
+
+    /* Avatars */
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--primary), #00c6ff);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      font-size: 16px;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-sm { width: 32px; height: 32px; font-size: 13px; }
+    .avatar-lg { width: 64px; height: 64px; font-size: 22px; }
+    .avatar-xl { width: 84px; height: 84px; font-size: 28px; }
+
+    /* ECRÃ DE ABERTURA COM LOGOTIPO AO MEIO E ASSINATURA EM BAIXO */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--surface);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 20px 30px;
+      text-align: center;
+    }
+    .splash-center {
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .splash-logo-mark {
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--primary), #00a8ff);
+      color: #fff;
+      font-size: 46px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(24,119,242,0.32);
+    }
+    .splash-bottom-credit {
+      width: 100%;
+      padding-top: 12px;
+    }
+    .splash-ch-badge {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    .splash-names-line {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* AUTH / ACCOUNT SWITCHER SCREENS */
+    .auth-screen {
+      min-height: 100vh;
+      background: var(--surface);
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .account-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .account-card:active { background: var(--surface-alt); }
+    .account-info { display: flex; align-items: center; gap: 12px; }
+    .account-name { font-weight: 600; font-size: 16px; }
+    .account-badge { font-size: 13px; color: var(--danger); font-weight: 500; margin-top: 2px; }
+
+    .brand-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .brand-icons-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(24,119,242,0.28);
+    }
+    .brand-infinity {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    /* TOP APP BAR & NAV TABS */
+    .top-header {
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 6px;
+    }
+    .app-logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.6px;
+      cursor: pointer;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .circle-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: none;
+      color: var(--text);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      height: 46px;
+    }
+    .nav-tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .badge-count {
+      position: absolute;
+      top: 4px;
+      right: 12px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      min-width: 16px;
+      text-align: center;
+    }
+
+    /* PLUS DROPDOWN MENU */
+    .plus-dropdown {
+      position: absolute;
+      top: 52px;
+      right: 54px;
+      background: var(--surface);
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+      border: 1px solid var(--border);
+      width: 195px;
+      z-index: 120;
+      overflow: hidden;
+    }
+    .plus-item {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .plus-item:last-child { border-bottom: none; }
+    .plus-item:active { background: var(--surface-alt); }
+
+    /* COMPOSER BAR & STORIES */
+    .composer-card {
+      background: var(--surface);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 6px solid var(--bg);
+    }
+    .composer-pill {
+      flex: 1;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .photo-shortcut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stories-strip {
+      background: var(--surface);
+      padding: 12px 10px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 6px solid var(--bg);
+    }
+    .stories-strip::-webkit-scrollbar { display: none; }
+    .story-card {
+      width: 102px;
+      height: 172px;
+      border-radius: 12px;
+      position: relative;
+      flex-shrink: 0;
+      overflow: hidden;
+      background: #222;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .story-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .story-overlay {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, transparent 45%, rgba(0,0,0,0.75) 100%);
+      color: #fff;
+    }
+    .story-create-footer {
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      color: var(--text);
+      padding: 18px 6px 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: auto;
+    }
+    .story-plus-badge {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: 3px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    /* FEED POSTS */
+    .post-card {
+      background: var(--surface);
+      margin-bottom: 8px;
+      padding-top: 12px;
+      box-shadow: var(--shadow);
+    }
+    .post-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px 8px;
+    }
+    .post-author-row { display: flex; align-items: center; gap: 10px; }
+    .post-author-name { font-weight: 700; font-size: 15px; }
+    .post-meta { font-size: 12px; color: var(--text-muted); }
+    .post-text {
+      padding: 4px 14px 10px;
+      font-size: 15px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    .post-media {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      background: #000;
+      display: block;
+    }
+    .post-stats {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .post-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px 8px;
+    }
+    .post-action-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 8px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    /* COMMENTS BOTTOM SHEET */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .bottom-sheet {
+      background: var(--surface);
+      border-radius: 18px 18px 0 0;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      margin: 10px auto;
+    }
+    .comments-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px;
+    }
+    .comment-item {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .comment-bubble {
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 16px;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .comment-author { font-weight: 700; font-size: 13px; margin-bottom: 2px; }
+    .comment-body { font-size: 14px; }
+    .comment-footer {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      padding-left: 8px;
+      font-weight: 600;
+    }
+    .comment-reply-list {
+      margin-left: 36px;
+      border-left: 2px solid var(--border);
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+    .comment-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* REELS VIEW */
+    .reels-container {
+      background: #000;
+      color: #fff;
+      min-height: calc(100vh - 96px);
+      position: relative;
+    }
+    .reel-card {
+      position: relative;
+      height: calc(100vh - 102px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px solid #1c1c1c;
+      overflow: hidden;
+    }
+    .reel-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .reel-top-bar {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      font-size: 22px;
+      font-weight: 800;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+    }
+    .reel-side-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 85px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      z-index: 10;
+    }
+    .reel-side-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      gap: 4px;
+      cursor: pointer;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+    .reel-bottom-info {
+      position: absolute;
+      left: 14px;
+      right: 70px;
+      bottom: 22px;
+      z-index: 10;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    /* FRIENDS & NOTIFICATIONS */
+    .section-page {
+      background: var(--surface);
+      min-height: calc(100vh - 96px);
+      padding: 12px 14px 28px;
+    }
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .page-title { font-size: 22px; font-weight: 800; }
+    .chips-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active { background: #e7f3ff; color: var(--primary); }
+    .friend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .friend-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .friend-actions .btn { padding: 7px 14px; font-size: 14px; flex: 1; }
+
+    /* MESSAGES LIST & DIRECT CHAT */
+    .notes-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 6px 0 12px;
+    }
+    .note-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 68px;
+      flex-shrink: 0;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .note-bubble {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px 7px;
+      font-size: 11px;
+      max-width: 72px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: -6px;
+      z-index: 2;
+      box-shadow: var(--shadow);
+    }
+    .online-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--success);
+      border: 2px solid var(--surface);
+      position: absolute;
+      bottom: 18px;
+      right: 10px;
+    }
+    .chat-list-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 4px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+    .chat-list-item:active { background: var(--surface-alt); }
+
+    /* FULLSCREEN CHAT VIEW COM PAPEL DE FUNDO PERSONALIZÁVEL */
+    .chat-fullscreen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      background-image: var(--chat-wallpaper);
+      background-size: cover;
+      background-position: center;
+      z-index: 180;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .chat-customize-panel {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .color-picker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .color-picker-item input[type="color"] {
+      width: 30px;
+      height: 26px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    .chat-messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chat-profile-intro {
+      text-align: center;
+      padding: 16px 12px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.72);
+      border-radius: 16px;
+    }
+    body.dark-mode .chat-profile-intro {
+      background: rgba(36,37,38,0.78);
+    }
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 82%;
+    }
+    .msg-row.mine {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 15px;
+      line-height: 1.35;
+      background: var(--surface-alt);
+      color: var(--text);
+      word-break: break-word;
+    }
+    .msg-row.mine .msg-bubble {
+      background: var(--purple-bubble);
+      color: #fff;
+    }
+    .msg-media-card {
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 220px;
+      background: #000;
+      border: 1px solid var(--border);
+    }
+    .msg-media-card img, .msg-media-card video {
+      width: 100%;
+      max-height: 280px;
+      display: block;
+      object-fit: cover;
+    }
+    .chat-input-footer {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+    }
+    .chat-pill-input {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      padding: 4px 10px;
+      gap: 6px;
+    }
+    .chat-pill-input input {
+      border: none;
+      background: transparent;
+      padding: 7px 4px;
+    }
+
+    /* MENU & SETTINGS WITH HÉLDER&EDMILSOM HEADER */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .menu-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .menu-tile:active { background: var(--surface-alt); }
+    .settings-banner {
+      background: linear-gradient(135deg, var(--primary), #0d47a1);
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .settings-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+    }
+    .settings-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 250;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ECRÃ DE ABERTURA COM LOGOTIPO AO MEIO E ASSINATURA EM BAIXO -->
+  <div id="splashScreen" class="splash-overlay">
+    <div style="width:100%;display:flex;justify-content:flex-end;">
+      <button class="btn btn-secondary" style="padding:6px 12px;font-size:13px;" onclick="dismissSplash()">Entrar</button>
+    </div>
+
+    <div class="splash-center">
+      <div class="splash-logo-mark">C</div>
+      <div style="font-size:28px;font-weight:900;color:var(--primary);">ChrisDrack</div>
+      <div style="font-size:13px;color:var(--text-muted);">A carregar o aplicativo...</div>
+    </div>
+
+    <div class="splash-bottom-credit">
+      <div class="splash-ch-badge">CH</div>
+      <div id="splashNamesText" class="splash-names-line">Chris Hélder · Edmilson Francisco</div>
+    </div>
+  </div>
+
+  <!-- 1. TELA DE TROCA DE CONTAS SALVAS -->
+  <div id="savedAccountsScreen" class="auth-screen hidden">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <span style="font-weight:800;font-size:20px;color:var(--primary);">ChrisDrack</span>
+        <button class="circle-icon-btn" onclick="openWelcomeAuth()">•••</button>
+      </div>
+      <div id="savedAccountsList"></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-secondary btn-pill" onclick="openLoginForm()">Usar outro perfil</button>
+      <button class="btn btn-outline btn-pill" onclick="openRegisterForm()">Criar conta nova</button>
+      <div style="text-align:center;margin-top:8px;">
+        <div class="splash-ch-badge">CH</div>
+        <div class="splash-names-line" id="authFooterNames">Chris Hélder · Edmilson Francisco</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. TELA INICIAL DE BOAS-VINDAS / LOGIN / REGISTO -->
+  <div id="welcomeAuthScreen" class="auth-screen">
+    <div>
+      <button id="backToSavedBtn" class="circle-icon-btn hidden" onclick="showSavedAccounts()">←</button>
+      <div class="brand-cluster">
+        <div class="brand-icons-row">
+          <div class="brand-circle">C</div>
+          <div class="brand-infinity">∞</div>
+          <div class="brand-circle" style="background:#e1306c;">@</div>
+        </div>
+        <h2 style="font-size:24px;font-weight:800;margin-bottom:10px;">Começar no ChrisDrack com uma conta</h2>
+        <p style="color:var(--text-muted);font-size:14px;line-height:1.45;max-width:340px;">
+          Uma conta no ChrisDrack permite-te aceder a publicações, histórias, reels e mensagens com os teus amigos de forma fácil e segura.
+        </p>
+      </div>
+
+      <div id="loginBox" class="hidden" style="margin-top:24px;display:flex;flex-direction:column;gap:10px;">
+        <input id="loginIdentifier" type="text" placeholder="Nome de utilizador ou nome completo" />
+        <input id="loginPassword" type="password" placeholder="Palavra-passe" />
+        <button class="btn btn-primary btn-pill" onclick="handleLogin()">Iniciar sessão</button>
+        <button class="btn btn-secondary btn-pill" onclick="openRegisterForm()">Não tens conta? Criar conta nova</button>
+      </div>
+
+      <div id="registerBox" class="hidden" style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+        <input id="regName" type="text" placeholder="Nome completo (ex: Chris Hélder)" />
+        <input id="regUsername" type="text" placeholder="Nome de utilizador (ex: chrishelder)" />
+        <input id="regPassword" type="password" placeholder="Cria uma palavra-passe" />
+        <label style="font-size:13px;color:var(--text-muted);">Foto de perfil (opcional):</label>
+        <input id="regAvatarFile" type="file" accept="image/*" />
+        <button class="btn btn-primary btn-pill" onclick="handleRegister()">Concluir registo</button>
+        <button class="btn btn-secondary btn-pill" onclick="openLoginForm()">Já tenho conta</button>
+      </div>
+    </div>
+
+    <div>
+      <div id="welcomeBottomActions" style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-primary btn-pill" onclick="openRegisterForm()">Começar</button>
+        <button class="btn btn-secondary btn-pill" onclick="openLoginForm()">Encontrar a minha conta</button>
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <div class="splash-ch-badge">CH</div>
+        <div class="splash-names-line" id="welcomeFooterNames">Chris Hélder · Edmilson Francisco</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. APLICATIVO PRINCIPAL -->
+  <div id="mainApp" class="hidden">
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="app-logo" onclick="switchTab('feed')">ChrisDrack</div>
+        <div class="top-actions">
+          <button class="circle-icon-btn" title="Criar" onclick="togglePlusMenu()">＋</button>
+          <button class="circle-icon-btn" title="Pesquisar" onclick="switchTab('search')">🔍</button>
+          <button class="circle-icon-btn" title="Menu" onclick="switchTab('menu')">☰</button>
+        </div>
+      </div>
+
+      <div id="plusDropdown" class="plus-dropdown hidden">
+        <div class="plus-item" onclick="openCreateModal('post')">📝 Publicação</div>
+        <div class="plus-item" onclick="openCreateModal('story')">⊕ História</div>
+        <div class="plus-item" onclick="openCreateModal('reel')">🎬 Reel</div>
+        <div class="plus-item" onclick="openCreateModal('note')">💬 Nota</div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" id="tab-feed" onclick="switchTab('feed')">🏠</button>
+        <button class="nav-tab" id="tab-friends" onclick="switchTab('friends')">
+          👥<span id="friendsBadge" class="badge-count hidden">0</span>
+        </button>
+        <button class="nav-tab" id="tab-messages" onclick="switchTab('messages')">
+          💬<span id="messagesBadge" class="badge-count hidden">0</span>
+        </button>
+        <button class="nav-tab" id="tab-reels" onclick="switchTab('reels')">🎬</button>
+        <button class="nav-tab" id="tab-notifications" onclick="switchTab('notifications')">
+          🔔<span id="notifsBadge" class="badge-count hidden">0</span>
+        </button>
+        <button class="nav-tab" id="tab-menu" onclick="switchTab('menu')">☰</button>
+      </nav>
+    </header>
+
+    <!-- ABA 1: FEED PRINCIPAL -->
+    <main id="view-feed">
+      <div class="composer-card">
+        <div id="composerAvatar" class="avatar" onclick="switchTab('menu')">C</div>
+        <div class="composer-pill" onclick="openCreateModal('post')">Em que estás a pensar?</div>
+        <div class="photo-shortcut" onclick="openCreateModal('post')">
+          <span style="font-size:20px;">🖼️</span>
+          <span>Foto</span>
+        </div>
+      </div>
+
+      <div id="storiesStrip" class="stories-strip"></div>
+      <div id="feedPostsList"></div>
+    </main>
+
+    <!-- ABA 2: AMIGOS & PEDIDOS -->
+    <section id="view-friends" class="section-page hidden">
+      <div class="page-title-row">
+        <div class="page-title">Amigos</div>
+        <button class="circle-icon-btn" onclick="switchTab('search')">🔍</button>
+      </div>
+
+      <div class="chips-row">
+        <button class="chip active" id="chip-online" onclick="filterFriendsTab('all')">● Online</button>
+        <button class="chip" id="chip-suggestions" onclick="filterFriendsTab('suggestions')">Sugestões</button>
+        <button class="chip" id="chip-myfriends" onclick="filterFriendsTab('myfriends')">Os teus amigos</button>
+      </div>
+
+      <div id="friendRequestsSection">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:17px;">Pedidos de amizade <span id="reqCountLabel" style="color:var(--danger);"></span></strong>
+        </div>
+        <div id="friendRequestsList"></div>
+      </div>
+
+      <div id="friendSuggestionsSection" style="margin-top:16px;">
+        <strong style="font-size:17px;display:block;margin-bottom:10px;">Pessoas que talvez conheças</strong>
+        <div id="friendSuggestionsList"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: MENSAGENS & NOTAS -->
+    <section id="view-messages" class="section-page hidden">
+      <div class="page-title-row">
+        <div class="page-title">Mensagens</div>
+        <div style="display:flex;gap:8px;">
+          <button class="circle-icon-btn" onclick="openSettingsTab('geral')">⚙️</button>
+          <button class="circle-icon-btn" onclick="switchTab('search')">🔍</button>
+        </div>
+      </div>
+
+      <div id="notesStrip" class="notes-strip"></div>
+      <div id="conversationsList" style="margin-top:6px;"></div>
+    </section>
+
+    <!-- ABA 4: REELS -->
+    <section id="view-reels" class="reels-container hidden">
+      <div class="reel-top-bar">
+        <span>Reels</span>
+        <div style="display:flex;gap:14px;">
+          <span style="cursor:pointer;" onclick="switchTab('search')">🔍</span>
+          <span style="cursor:pointer;" onclick="openCreateModal('reel')">📷</span>
+        </div>
+      </div>
+      <div id="reelsFeedList"></div>
+    </section>
+
+    <!-- ABA 5: NOTIFICAÇÕES -->
+    <section id="view-notifications" class="section-page hidden">
+      <div class="page-title-row">
+        <div class="page-title">Notificações</div>
+        <button class="circle-icon-btn" onclick="syncAllData(true)">🔄</button>
+      </div>
+      <strong style="font-size:15px;display:block;margin-bottom:10px;">Novas</strong>
+      <div id="notificationsList"></div>
+    </section>
+
+    <!-- ABA 6: MENU PRINCIPAL -->
+    <section id="view-menu" class="section-page hidden">
+      <div class="page-title-row">
+        <div class="page-title">Menu</div>
+        <button class="circle-icon-btn" onclick="switchTab('search')">🔍</button>
+      </div>
+
+      <div class="account-card" onclick="openSettingsTab('perfil')">
+        <div class="account-info">
+          <div id="menuUserAvatar" class="avatar">C</div>
+          <div>
+            <div id="menuUserName" class="account-name">Utilizador</div>
+            <div style="font-size:13px;color:var(--text-muted);">Vê o teu perfil</div>
+          </div>
+        </div>
+        <span>⌄</span>
+      </div>
+
+      <div class="account-card" onclick="showSavedAccounts()">
+        <div class="account-info">
+          <div class="avatar avatar-sm">⇄</div>
+          <div class="account-name">Trocar de conta</div>
+        </div>
+        <span>⌄</span>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-tile" onclick="switchTab('messages')">💬 <span>Mensagens</span></div>
+        <div class="menu-tile" onclick="switchTab('friends')">👥 <span>Amigos</span></div>
+        <div class="menu-tile" onclick="switchTab('reels')">🎬 <span>Reels</span></div>
+        <div class="menu-tile" onclick="openCreateModal('note')">📝 <span>Notas</span></div>
+        <div class="menu-tile" onclick="switchTab('feed')">📰 <span>Feeds</span></div>
+        <div class="menu-tile" onclick="syncAllData(true)">🔄 <span>Atualizar dados</span></div>
+      </div>
+
+      <div class="account-card" onclick="openSettingsTab('geral')">
+        <div class="account-info">
+          <span>⚙️</span>
+          <span class="account-name">Definições e privacidade</span>
+        </div>
+        <span>›</span>
+      </div>
+
+      <div class="account-card" onclick="showSavedAccounts()">
+        <div class="account-info">
+          <span>➕</span>
+          <span class="account-name">Adicionar conta</span>
+        </div>
+      </div>
+
+      <div class="account-card" onclick="logoutCurrentUser()">
+        <div class="account-info">
+          <span>🚪</span>
+          <span class="account-name" style="color:var(--danger);">Terminar sessão</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 7: PESQUISA -->
+    <section id="view-search" class="section-page hidden">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <button class="circle-icon-btn" onclick="switchTab('feed')">←</button>
+        <input id="searchInput" type="text" placeholder="Pesquisa pessoas, publicações ou reels..." oninput="runSearch()" />
+      </div>
+      <div id="searchResultsArea"></div>
+    </section>
+
+    <!-- ABA 8: CONFIGURAÇÕES COM CABEÇALHO "Hélder&edmilsom" EM TODAS AS SUB-ABAS -->
+    <section id="view-settings" class="section-page hidden">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+        <button class="circle-icon-btn" onclick="switchTab('menu')">←</button>
+        <div class="page-title">Configurações</div>
+      </div>
+
+      <div class="settings-tabs">
+        <button class="chip active" id="stab-geral" onclick="openSettingsTab('geral')">Geral</button>
+        <button class="chip" id="stab-perfil" onclick="openSettingsTab('perfil')">Perfil</button>
+        <button class="chip" id="stab-privacidade" onclick="openSettingsTab('privacidade')">Privacidade</button>
+        <button class="chip" id="stab-sobre" onclick="openSettingsTab('sobre')">Sobre</button>
+      </div>
+
+      <!-- Sub-aba 1: Geral (Inclui Papel de Parede do Aplicativo) -->
+      <div id="spane-geral">
+        <div class="settings-banner">Hélder&amp;edmilsom</div>
+
+        <div class="settings-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong>Modo Escuro</strong>
+              <div style="font-size:13px;color:var(--text-muted);">Alternar aparência clara ou escura</div>
+            </div>
+            <button class="btn btn-secondary" onclick="toggleDarkMode()">Alternar</button>
+          </div>
+        </div>
+
+        <div class="settings-card" style="display:flex;flex-direction:column;gap:10px;">
+          <strong>Papel de parede do aplicativo</strong>
+          <span style="font-size:13px;color:var(--text-muted);">Escolhe uma imagem da galeria ou cola o link de uma imagem</span>
+          <input id="appWallpaperFile" type="file" accept="image/*" onchange="handleAppWallpaperFile(event)" />
+          <input id="appWallpaperUrl" type="url" placeholder="Link da imagem para papel de parede" />
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" style="flex:1;" onclick="applyAppWallpaperUrl()">Aplicar link</button>
+            <button class="btn btn-secondary" onclick="clearAppWallpaper()">Remover</button>
+          </div>
+        </div>
+
+        <div class="settings-card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong>Nomes na abertura (CH)</strong>
+          <input id="myCreditNameInput" type="text" placeholder="Teu nome (ex: Chris Hélder)" />
+          <input id="friendCreditNameInput" type="text" placeholder="Nome do amigo (ex: Edmilson Francisco)" />
+          <button class="btn btn-primary" onclick="saveCreditNames()">Guardar nomes CH</button>
+        </div>
+
+        <div class="settings-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong>Sincronização</strong>
+              <div style="font-size:13px;color:var(--text-muted);">Atualizar mensagens e publicações agora</div>
+            </div>
+            <button class="btn btn-primary" onclick="syncAllData(true)">Sincronizar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-aba 2: Perfil -->
+      <div id="spane-perfil" class="hidden">
+        <div class="settings-banner">Hélder&amp;edmilsom</div>
+        <div class="settings-card" style="display:flex;flex-direction:column;gap:10px;">
+          <label style="font-size:13px;font-weight:600;">Nome de exibição</label>
+          <input id="editProfileName" type="text" />
+          <label style="font-size:13px;font-weight:600;">Biografia</label>
+          <input id="editProfileBio" type="text" placeholder="Escreve algo sobre ti..." />
+          <label style="font-size:13px;font-weight:600;">Nova foto de perfil</label>
+          <input id="editProfileAvatarFile" type="file" accept="image/*" />
+          <button class="btn btn-primary" onclick="saveProfileChanges()">Guardar alterações</button>
+        </div>
+      </div>
+
+      <!-- Sub-aba 3: Privacidade -->
+      <div id="spane-privacidade" class="hidden">
+        <div class="settings-banner">Hélder&amp;edmilsom</div>
+        <div class="settings-card">
+          <strong>Conta e Sessões</strong>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:6px;">
+            As tuas mensagens e publicações são sincronizadas com a tua conta ChrisDrack. Podes alternar entre contas guardadas no dispositivo a qualquer momento.
+          </p>
+          <button class="btn btn-secondary" style="margin-top:10px;width:100%;" onclick="showSavedAccounts()">Gerir contas guardadas</button>
+        </div>
+      </div>
+
+      <!-- Sub-aba 4: Sobre -->
+      <div id="spane-sobre" class="hidden">
+        <div class="settings-banner">Hélder&amp;edmilsom</div>
+        <div class="settings-card">
+          <strong>ChrisDrack</strong>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:6px;">
+            Rede social e mensageiro integrado com partilha de publicações, histórias, reels e chat direto.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4. ECRÃ DE CONVERSA DIRETA COM PAPEL DE FUNDO E CORES DE TODO O APLICATIVO -->
+  <div id="directChatScreen" class="chat-fullscreen hidden">
+    <div class="chat-topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="circle-icon-btn" onclick="closeDirectChat()">←</button>
+        <div id="chatPeerAvatar" class="avatar avatar-sm">U</div>
+        <div>
+          <div id="chatPeerName" style="font-weight:700;font-size:15px;">Contacto</div>
+          <div style="font-size:12px;color:var(--success);">Online hoje</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="circle-icon-btn" onclick="toggleChatCustomizePanel()" title="Fundo e cores">🎨</button>
+        <button class="circle-icon-btn" onclick="syncAllData(true)" title="Atualizar chat">🔄</button>
+      </div>
+    </div>
+
+    <!-- Painel de Papel de Fundo da Conversa e Cores de Todo o Aplicativo -->
+    <div id="chatCustomizePanel" class="chat-customize-panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:14px;">Fundo da conversa e cores do app</strong>
+        <button class="circle-icon-btn" style="width:28px;height:28px;font-size:14px;" onclick="toggleChatCustomizePanel()">✕</button>
+      </div>
+
+      <div style="background:var(--surface-alt);padding:10px;border-radius:10px;display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:13px;">Papel de fundo da conversa</strong>
+        <input id="chatWallpaperFile" type="file" accept="image/*" onchange="handleChatWallpaperFile(event)" />
+        <input id="chatWallpaperUrl" type="url" placeholder="Link da imagem para o fundo desta conversa" />
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-primary" style="flex:1;padding:7px 10px;font-size:13px;" onclick="applyChatWallpaperUrl()">Aplicar fundo</button>
+          <button class="btn btn-secondary" style="padding:7px 10px;font-size:13px;" onclick="clearChatWallpaper()">Limpar</button>
+        </div>
+      </div>
+
+      <div style="background:var(--surface-alt);padding:10px;border-radius:10px;display:flex;flex-direction:column;gap:8px;">
+        <strong style="font-size:13px;">Cores de tudo do aplicativo</strong>
+        <div class="color-grid">
+          <label class="color-picker-item">
+            <span>Destaque / Botões</span>
+            <input id="colorPrimary" type="color" value="#1877f2" oninput="applyThemeColorsFromPickers()" />
+          </label>
+          <label class="color-picker-item">
+            <span>Fundo geral</span>
+            <input id="colorBg" type="color" value="#f0f2f5" oninput="applyThemeColorsFromPickers()" />
+          </label>
+          <label class="color-picker-item">
+            <span>Cartões / Barras</span>
+            <input id="colorSurface" type="color" value="#ffffff" oninput="applyThemeColorsFromPickers()" />
+          </label>
+          <label class="color-picker-item">
+            <span>Texto principal</span>
+            <input id="colorText" type="color" value="#050505" oninput="applyThemeColorsFromPickers()" />
+          </label>
+          <label class="color-picker-item">
+            <span>Balão enviado</span>
+            <input id="colorBubble" type="color" value="#7b2cbf" oninput="applyThemeColorsFromPickers()" />
+          </label>
+          <label class="color-picker-item">
+            <span>Caixas / Secundário</span>
+            <input id="colorSurfaceAlt" type="color" value="#f0f2f5" oninput="applyThemeColorsFromPickers()" />
+          </label>
+        </div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="chip" onclick="applyColorPreset('blue')">Azul Clássico</button>
+          <button class="chip" onclick="applyColorPreset('dark')">Noite Escura</button>
+          <button class="chip" onclick="applyColorPreset('emerald')">Esmeralda</button>
+          <button class="chip" onclick="applyColorPreset('rose')">Rosa / Roxo</button>
+          <button class="chip" onclick="resetThemeColors()">Repor padrão</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chatMessagesArea" class="chat-messages-area"></div>
+
+    <div class="chat-input-footer">
+      <label class="circle-icon-btn" style="background:var(--primary);color:#fff;cursor:pointer;" title="Enviar foto ou vídeo">
+        📷
+        <input id="chatMediaInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleChatMediaSelected(event)" />
+      </label>
+      <div class="chat-pill-input">
+        <input id="chatTextInput" type="text" placeholder="Envie uma mensagem..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
+        <label style="cursor:pointer;font-size:18px;" title="Galeria">
+          🖼️
+          <input type="file" accept="image/*,video/*" class="hidden" onchange="handleChatMediaSelected(event)" />
+        </label>
+      </div>
+      <button class="btn btn-primary" style="border-radius:999px;padding:9px 14px;" onclick="sendChatMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- 5. FOLHA DE COMENTÁRIOS -->
+  <div id="commentsSheet" class="sheet-backdrop hidden" onclick="if(event.target===this) closeCommentsSheet()">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div style="padding:0 16px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <strong>Comentários</strong>
+        <button class="circle-icon-btn" onclick="closeCommentsSheet()">✕</button>
+      </div>
+      <div id="replyingBanner" class="hidden" style="background:var(--surface-alt);padding:6px 14px;font-size:13px;display:flex;justify-content:space-between;">
+        <span id="replyingLabel">A responder...</span>
+        <span style="cursor:pointer;font-weight:700;" onclick="cancelReply()">✕</span>
+      </div>
+      <div id="commentsList" class="comments-list"></div>
+      <div class="comment-input-bar">
+        <input id="commentInput" type="text" placeholder="Escreve um comentário..." onkeydown="if(event.key==='Enter') submitComment()" />
+        <button class="btn btn-primary" onclick="submitComment()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MODAL DE CRIAÇÃO -->
+  <div id="createModal" class="modal-overlay hidden" onclick="if(event.target===this) closeCreateModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="createModalTitle" style="font-size:18px;">Criar publicação</h3>
+        <button class="circle-icon-btn" onclick="closeCreateModal()">✕</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <textarea id="createText" rows="3" placeholder="Escreve aqui..."></textarea>
+        <div id="createMediaRow">
+          <label style="font-size:13px;color:var(--text-muted);display:block;margin-bottom:4px;">Selecionar imagem ou vídeo (opcional):</label>
+          <input id="createFileInput" type="file" accept="image/*,video/*" />
+          <input id="createMediaUrlInput" type="url" placeholder="Ou cola um link de imagem/vídeo (opcional)" style="margin-top:8px;" />
+        </div>
+        <button id="createSubmitBtn" class="btn btn-primary" style="width:100%;" onclick="submitCreation()">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ligação oculta com a base de dados (invisível na interface e fora das definições)
+    const _0xDB = "https://script.google.com/macros/s/AKfycbx1jabp0egDHdMXV7G0E5u7lzWCVRBCCyAChZ0mJLXNKPN-fgXDrflDqRgvfE71xumHow/exec";
+
+    let currentUser = null;
+    let savedAccounts = JSON.parse(localStorage.getItem('cd_saved_accounts') || '[]');
+    let creditNames = JSON.parse(localStorage.getItem('cd_credit_names') || '{"me":"Chris Hélder","friend":"Edmilson Francisco"}');
+    let appState = {
+      users: [],
+      posts: [],
+      stories: [],
+      reels: [],
+      comments: [],
+      friendRequests: [],
+      allFriendRequests: [],
+      friends: [],
+      notifications: [],
+      messages: []
+    };
+
+    let activeChatPeer = null;
+    let activeCommentTarget = null;
+    let activeReplyParentId = '';
+    let currentCreateType = 'post';
+    let friendsSubFilter = 'all';
+    let pollTimer = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applySavedAppearance();
+      updateCreditLabels();
+
+      setTimeout(() => {
+        dismissSplash();
+      }, 1500);
+    });
+
+    function dismissSplash() {
+      const splash = document.getElementById('splashScreen');
+      if (!splash || splash.classList.contains('hidden')) return;
+      splash.classList.add('hidden');
+
+      const lastUser = JSON.parse(localStorage.getItem('cd_current_user') || 'null');
+      if (lastUser && lastUser.id) {
+        currentUser = lastUser;
+        enterMainApp();
+      } else if (savedAccounts.length > 0) {
+        showSavedAccounts();
+      } else {
+        openWelcomeAuth();
+      }
+    }
+
+    function updateCreditLabels() {
+      const line = `${creditNames.me || 'Chris Hélder'} · ${creditNames.friend || 'Edmilson Francisco'}`;
+      ['splashNamesText', 'authFooterNames', 'welcomeFooterNames'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = line;
+      });
+      const meInput = document.getElementById('myCreditNameInput');
+      const frInput = document.getElementById('friendCreditNameInput');
+      if (meInput) meInput.value = creditNames.me || '';
+      if (frInput) frInput.value = creditNames.friend || '';
+    }
+
+    function saveCreditNames() {
+      const me = document.getElementById('myCreditNameInput').value.trim() || 'Chris Hélder';
+      const friend = document.getElementById('friendCreditNameInput').value.trim() || 'Edmilson Francisco';
+      creditNames = { me, friend };
+      localStorage.setItem('cd_credit_names', JSON.stringify(creditNames));
+      updateCreditLabels();
+      alert('Nomes CH atualizados!');
+    }
+
+    function applySavedAppearance() {
+      if (localStorage.getItem('cd_dark') === '1') {
+        document.body.classList.add('dark-mode');
+      }
+
+      const appWall = localStorage.getItem('cd_app_wallpaper') || '';
+      if (appWall) {
+        document.documentElement.style.setProperty('--app-wallpaper', `url("${appWall}")`);
+      }
+
+      const chatWall = localStorage.getItem('cd_chat_wallpaper') || '';
+      if (chatWall) {
+        document.documentElement.style.setProperty('--chat-wallpaper', `url("${chatWall}")`);
+      }
+
+      const savedColors = JSON.parse(localStorage.getItem('cd_custom_colors') || 'null');
+      if (savedColors) {
+        applyColorMap(savedColors, false);
+      }
+    }
+
+    function applyColorMap(colors, persist = true) {
+      const root = document.documentElement;
+      if (colors.primary) {
+        root.style.setProperty('--primary', colors.primary);
+        const pEl = document.getElementById('colorPrimary');
+        if (pEl) pEl.value = colors.primary;
+      }
+      if (colors.bg) {
+        root.style.setProperty('--bg', colors.bg);
+        const bEl = document.getElementById('colorBg');
+        if (bEl) bEl.value = colors.bg;
+      }
+      if (colors.surface) {
+        root.style.setProperty('--surface', colors.surface);
+        const sEl = document.getElementById('colorSurface');
+        if (sEl) sEl.value = colors.surface;
+      }
+      if (colors.text) {
+        root.style.setProperty('--text', colors.text);
+        const tEl = document.getElementById('colorText');
+        if (tEl) tEl.value = colors.text;
+      }
+      if (colors.bubble) {
+        root.style.setProperty('--purple-bubble', colors.bubble);
+        const bbEl = document.getElementById('colorBubble');
+        if (bbEl) bbEl.value = colors.bubble;
+      }
+      if (colors.surfaceAlt) {
+        root.style.setProperty('--surface-alt', colors.surfaceAlt);
+        const saEl = document.getElementById('colorSurfaceAlt');
+        if (saEl) saEl.value = colors.surfaceAlt;
+      }
+      if (persist) {
+        localStorage.setItem('cd_custom_colors', JSON.stringify(colors));
+      }
+    }
+
+    function applyThemeColorsFromPickers() {
+      applyColorMap({
+        primary: document.getElementById('colorPrimary').value,
+        bg: document.getElementById('colorBg').value,
+        surface: document.getElementById('colorSurface').value,
+        text: document.getElementById('colorText').value,
+        bubble: document.getElementById('colorBubble').value,
+        surfaceAlt: document.getElementById('colorSurfaceAlt').value
+      }, true);
+    }
+
+    function applyColorPreset(preset) {
+      const presets = {
+        blue: { primary: '#1877f2', bg: '#f0f2f5', surface: '#ffffff', text: '#050505', bubble: '#1877f2', surfaceAlt: '#f0f2f5' },
+        dark: { primary: '#2d88ff', bg: '#121314', surface: '#1e2022', text: '#e4e6eb', bubble: '#7b2cbf', surfaceAlt: '#303336' },
+        emerald: { primary: '#00a86b', bg: '#eafaf1', surface: '#ffffff', text: '#0b2e1e', bubble: '#00875a', surfaceAlt: '#d5f5e3' },
+        rose: { primary: '#e1306c', bg: '#fdf2f8', surface: '#ffffff', text: '#2a0818', bubble: '#9333ea', surfaceAlt: '#fce7f3' }
+      };
+      if (presets[preset]) {
+        applyColorMap(presets[preset], true);
+      }
+    }
+
+    function resetThemeColors() {
+      localStorage.removeItem('cd_custom_colors');
+      applyColorMap({
+        primary: '#1877f2',
+        bg: '#f0f2f5',
+        surface: '#ffffff',
+        text: '#050505',
+        bubble: '#7b2cbf',
+        surfaceAlt: '#f0f2f5'
+      }, false);
+    }
+
+    async function handleAppWallpaperFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const raw = await fileToDataUrl(file);
+      const compressed = await compressImageDataUrl(raw, 800, 0.72);
+      document.documentElement.style.setProperty('--app-wallpaper', `url("${compressed}")`);
+      localStorage.setItem('cd_app_wallpaper', compressed);
+      alert('Papel de parede do aplicativo aplicado!');
+    }
+
+    function applyAppWallpaperUrl() {
+      const url = document.getElementById('appWallpaperUrl').value.trim();
+      if (!url) return;
+      document.documentElement.style.setProperty('--app-wallpaper', `url("${url}")`);
+      localStorage.setItem('cd_app_wallpaper', url);
+      alert('Papel de parede do aplicativo aplicado!');
+    }
+
+    function clearAppWallpaper() {
+      localStorage.removeItem('cd_app_wallpaper');
+      document.documentElement.style.setProperty('--app-wallpaper', 'none');
+      document.getElementById('appWallpaperUrl').value = '';
+    }
+
+    function toggleChatCustomizePanel() {
+      document.getElementById('chatCustomizePanel').classList.toggle('hidden');
+    }
+
+    async function handleChatWallpaperFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const raw = await fileToDataUrl(file);
+      const compressed = await compressImageDataUrl(raw, 800, 0.72);
+      document.documentElement.style.setProperty('--chat-wallpaper', `url("${compressed}")`);
+      localStorage.setItem('cd_chat_wallpaper', compressed);
+      alert('Fundo da conversa atualizado!');
+    }
+
+    function applyChatWallpaperUrl() {
+      const url = document.getElementById('chatWallpaperUrl').value.trim();
+      if (!url) return;
+      document.documentElement.style.setProperty('--chat-wallpaper', `url("${url}")`);
+      localStorage.setItem('cd_chat_wallpaper', url);
+      alert('Fundo da conversa atualizado!');
+    }
+
+    function clearChatWallpaper() {
+      localStorage.removeItem('cd_chat_wallpaper');
+      document.documentElement.style.setProperty('--chat-wallpaper', 'none');
+      document.getElementById('chatWallpaperUrl').value = '';
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function compressImageDataUrl(dataUrl, maxWidth = 720, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!dataUrl || !dataUrl.startsWith('data:image')) return resolve(dataUrl);
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    function renderAvatarHtml(userOrObj, extraClass = '') {
+      const name = userOrObj?.name || userOrObj?.authorName || userOrObj?.senderName || 'U';
+      const avatar = userOrObj?.avatar || userOrObj?.authorAvatar || userOrObj?.senderAvatar || '';
+      const initial = String(name).trim().charAt(0).toUpperCase() || 'U';
+      if (avatar && (avatar.startsWith('data:') || avatar.startsWith('http'))) {
+        return `<div class="avatar ${extraClass}"><img src="${avatar}" alt="${initial}" /></div>`;
+      }
+      return `<div class="avatar ${extraClass}">${initial}</div>`;
+    }
+
+    function formatTimeAgo(iso) {
+      if (!iso) return 'Agora';
+      const diff = Math.floor((Date.now() - new Date(iso).getTime()) / 1000);
+      if (diff < 60) return 'Agora';
+      if (diff < 3600) return Math.floor(diff / 60) + ' min';
+      if (diff < 86400) return Math.floor(diff / 3600) + ' h';
+      return Math.floor(diff / 86400) + ' d';
+    }
+
+    async function apiGet(params = {}) {
+      const url = new URL(_0xDB);
+      Object.keys(params).forEach(k => url.searchParams.set(k, params[k]));
+      const res = await fetch(url.toString());
+      return await res.json();
+    }
+
+    async function apiPost(payload = {}) {
+      const res = await fetch(_0xDB, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    function showSavedAccounts() {
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('welcomeAuthScreen').classList.add('hidden');
+      document.getElementById('savedAccountsScreen').classList.remove('hidden');
+
+      const listEl = document.getElementById('savedAccountsList');
+      listEl.innerHTML = savedAccounts.map(acc => `
+        <div class="account-card" onclick="quickSwitchAccount('${acc.id}')">
+          <div class="account-info">
+            ${renderAvatarHtml(acc)}
+            <div>
+              <div class="account-name">${acc.name}</div>
+              <div class="account-badge">@${acc.username}</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted);font-size:18px;">›</span>
+        </div>
+      `).join('');
+    }
+
+    function quickSwitchAccount(userId) {
+      const acc = savedAccounts.find(a => String(a.id) === String(userId));
+      if (!acc) return;
+      currentUser = acc;
+      localStorage.setItem('cd_current_user', JSON.stringify(acc));
+      enterMainApp();
+    }
+
+    function openWelcomeAuth() {
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('savedAccountsScreen').classList.add('hidden');
+      document.getElementById('welcomeAuthScreen').classList.remove('hidden');
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('registerBox').classList.add('hidden');
+      document.getElementById('welcomeBottomActions').classList.remove('hidden');
+      if (savedAccounts.length > 0) {
+        document.getElementById('backToSavedBtn').classList.remove('hidden');
+      }
+    }
+
+    function openLoginForm() {
+      openWelcomeAuth();
+      document.getElementById('welcomeBottomActions').classList.add('hidden');
+      document.getElementById('loginBox').classList.remove('hidden');
+    }
+
+    function openRegisterForm() {
+      openWelcomeAuth();
+      document.getElementById('welcomeBottomActions').classList.add('hidden');
+      document.getElementById('registerBox').classList.remove('hidden');
+    }
+
+    function saveAccountLocally(user) {
+      const idx = savedAccounts.findIndex(a => String(a.id) === String(user.id));
+      if (idx >= 0) savedAccounts[idx] = user;
+      else savedAccounts.push(user);
+      localStorage.setItem('cd_saved_accounts', JSON.stringify(savedAccounts));
+      localStorage.setItem('cd_current_user', JSON.stringify(user));
+    }
+
+    async function handleRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const username = document.getElementById('regUsername').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const file = document.getElementById('regAvatarFile').files[0];
+
+      if (!name || !username || !password) {
+        alert('Preenche o nome, utilizador e palavra-passe.');
+        return;
+      }
+
+      let avatar = '';
+      if (file) {
+        const raw = await fileToDataUrl(file);
+        avatar = await compressImageDataUrl(raw, 300, 0.7);
+      }
+
+      const res = await apiPost({
+        action: 'register',
+        name,
+        username,
+        password,
+        avatar
+      });
+
+      if (!res.ok) {
+        alert(res.error || 'Erro ao criar conta.');
+        return;
+      }
+
+      currentUser = res.user;
+      saveAccountLocally(currentUser);
+      enterMainApp();
+    }
+
+    async function handleLogin() {
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!identifier || !password) {
+        alert('Preenche os dados de acesso.');
+        return;
+      }
+
+      const res = await apiPost({
+        action: 'login',
+        identifier,
+        password
+      });
+
+      if (!res.ok) {
+        alert(res.error || 'Conta ou palavra-passe incorreta.');
+        return;
+      }
+
+      currentUser = res.user;
+      saveAccountLocally(currentUser);
+      enterMainApp();
+    }
+
+    function logoutCurrentUser() {
+      localStorage.removeItem('cd_current_user');
+      currentUser = null;
+      if (pollTimer) clearInterval(pollTimer);
+      if (savedAccounts.length > 0) showSavedAccounts();
+      else openWelcomeAuth();
+    }
+
+    function enterMainApp() {
+      document.getElementById('savedAccountsScreen').classList.add('hidden');
+      document.getElementById('welcomeAuthScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+
+      updateUserHeaderUI();
+      syncAllData(false);
+
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(() => syncAllData(false), 12000);
+    }
+
+    function updateUserHeaderUI() {
+      if (!currentUser) return;
+      document.getElementById('composerAvatar').innerHTML = renderAvatarHtml(currentUser);
+      document.getElementById('menuUserAvatar').innerHTML = renderAvatarHtml(currentUser);
+      document.getElementById('menuUserName').textContent = currentUser.name;
+      document.getElementById('editProfileName').value = currentUser.name || '';
+      document.getElementById('editProfileBio').value = currentUser.bio || '';
+    }
+
+    async function syncAllData(showToast = false) {
+      if (!currentUser) return;
+      try {
+        const data = await apiGet({ action: 'bootstrap', userId: currentUser.id });
+        if (!data.ok) return;
+        appState = data;
+        renderFeed();
+        renderStories();
+        renderReels();
+        renderFriends();
+        renderMessagesList();
+        renderNotifications();
+        updateBadges();
+        if (activeChatPeer) {
+          renderDirectChatMessages();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateBadges() {
+      const reqCount = (appState.friendRequests || []).length;
+      const fBadge = document.getElementById('friendsBadge');
+      if (reqCount > 0) {
+        fBadge.textContent = reqCount;
+        fBadge.classList.remove('hidden');
+      } else {
+        fBadge.classList.add('hidden');
+      }
+
+      const unreadNotifs = (appState.notifications || []).filter(n => String(n.read) !== 'true').length;
+      const nBadge = document.getElementById('notifsBadge');
+      if (unreadNotifs > 0) {
+        nBadge.textContent = unreadNotifs > 15 ? '15+' : unreadNotifs;
+        nBadge.classList.remove('hidden');
+      } else {
+        nBadge.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      document.getElementById('plusDropdown').classList.add('hidden');
+      const views = ['feed', 'friends', 'messages', 'reels', 'notifications', 'menu', 'search', 'settings'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.add('hidden');
+        const tabBtn = document.getElementById('tab-' + v);
+        if (tabBtn) tabBtn.classList.remove('active');
+      });
+
+      const targetView = document.getElementById('view-' + tabName);
+      if (targetView) targetView.classList.remove('hidden');
+      const activeBtn = document.getElementById('tab-' + tabName);
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function togglePlusMenu() {
+      document.getElementById('plusDropdown').classList.toggle('hidden');
+    }
+
+    function renderStories() {
+      const strip = document.getElementById('storiesStrip');
+      const createCard = `
+        <div class="story-card" onclick="openCreateModal('story')">
+          ${currentUser?.avatar ? `<img class="story-bg" src="${currentUser.avatar}" />` : ''}
+          <div class="story-create-footer">
+            <div class="story-plus-badge">+</div>
+            Criar história
+          </div>
+        </div>
+      `;
+
+      const storiesHtml = (appState.stories || []).map(st => `
+        <div class="story-card" onclick="alert('${(st.authorName || '').replace(/'/g, '')}: ${(st.caption || '').replace(/'/g, '')}')">
+          ${st.mediaUrl ? `<img class="story-bg" src="${st.mediaUrl}" />` : ''}
+          <div class="story-overlay">
+            ${renderAvatarHtml(st, 'avatar-sm')}
+            <div style="font-size:12px;font-weight:700;line-height:1.2;">${st.authorName}</div>
+          </div>
+        </div>
+      `).join('');
+
+      strip.innerHTML = createCard + storiesHtml;
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feedPostsList');
+      const posts = appState.posts || [];
+      if (posts.length === 0) {
+        container.innerHTML = `<div style="text-align:center;padding:36px 16px;color:var(--text-muted);">Ainda não há publicações. Sê o primeiro a partilhar algo!</div>`;
+        return;
+      }
+
+      container.innerHTML = posts.map(post => {
+        const postComments = (appState.comments || []).filter(c => String(c.targetId) === String(post.id));
+        const isVideo = post.mediaType === 'video' || (post.mediaUrl && post.mediaUrl.startsWith('data:video'));
+        return `
+          <article class="post-card">
+            <div class="post-header">
+              <div class="post-author-row">
+                ${renderAvatarHtml(post)}
+                <div>
+                  <div class="post-author-name">${post.authorName}</div>
+                  <div class="post-meta">${formatTimeAgo(post.createdAt)} · 🌐</div>
+                </div>
+              </div>
+              <span style="color:var(--text-muted);">•••</span>
+            </div>
+            ${post.text ? `<div class="post-text">${post.text}</div>` : ''}
+            ${post.mediaUrl ? (
+              isVideo
+                ? `<video class="post-media" src="${post.mediaUrl}" controls playsinline></video>`
+                : `<img class="post-media" src="${post.mediaUrl}" alt="Publicação" />`
+            ) : ''}
+            <div class="post-stats">
+              <span>👍 ${post.likes || 0}</span>
+              <span>${postComments.length} comentários</span>
+            </div>
+            <div class="post-actions">
+              <button class="post-action-btn" onclick="likeItem('post', '${post.id}')">👍 Gosto</button>
+              <button class="post-action-btn" onclick="openCommentsSheet('post', '${post.id}', '${post.authorId}')">💬 Comentar</button>
+              <button class="post-action-btn" onclick="sharePostToChat('${post.id}')">↗ Partilhar</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function likeItem(targetType, targetId) {
+      await apiPost({ action: 'likeItem', targetType, targetId });
+      syncAllData(false);
+    }
+
+    function openCommentsSheet(targetType, targetId, targetOwnerId) {
+      activeCommentTarget = { targetType, targetId, targetOwnerId };
+      activeReplyParentId = '';
+      document.getElementById('replyingBanner').classList.add('hidden');
+      document.getElementById('commentsSheet').classList.remove('hidden');
+      renderCommentsList();
+    }
+
+    function closeCommentsSheet() {
+      document.getElementById('commentsSheet').classList.add('hidden');
+      activeCommentTarget = null;
+    }
+
+    function startReply(commentId, authorName) {
+      activeReplyParentId = commentId;
+      document.getElementById('replyingLabel').textContent = 'A responder a ' + authorName;
+      document.getElementById('replyingBanner').classList.remove('hidden');
+      document.getElementById('commentInput').focus();
+    }
+
+    function cancelReply() {
+      activeReplyParentId = '';
+      document.getElementById('replyingBanner').classList.add('hidden');
+    }
+
+    function renderCommentsList() {
+      if (!activeCommentTarget) return;
+      const all = (appState.comments || []).filter(c => String(c.targetId) === String(activeCommentTarget.targetId));
+      const roots = all.filter(c => !c.parentId);
+      const listEl = document.getElementById('commentsList');
+
+      if (roots.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:24px;">Sem comentários ainda. Escreve o primeiro!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = roots.map(c => {
+        const replies = all.filter(r => String(r.parentId) === String(c.id));
+        return `
+          <div>
+            <div class="comment-item">
+              ${renderAvatarHtml(c, 'avatar-sm')}
+              <div>
+                <div class="comment-bubble">
+                  <div class="comment-author">${c.authorName}</div>
+                  <div class="comment-body">${c.text}</div>
+                </div>
+                <div class="comment-footer">
+                  <span>${formatTimeAgo(c.createdAt)}</span>
+                  <span style="cursor:pointer;" onclick="startReply('${c.id}', '${c.authorName.replace(/'/g, '')}')">Responder</span>
+                </div>
+              </div>
+            </div>
+            ${replies.length > 0 ? `
+              <div class="comment-reply-list">
+                ${replies.map(rep => `
+                  <div class="comment-item">
+                    ${renderAvatarHtml(rep, 'avatar-sm')}
+                    <div>
+                      <div class="comment-bubble">
+                        <div class="comment-author">${rep.authorName}</div>
+                        <div class="comment-body">${rep.text}</div>
+                      </div>
+                      <div class="comment-footer"><span>${formatTimeAgo(rep.createdAt)}</span></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function submitComment() {
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text || !activeCommentTarget) return;
+      input.value = '';
+
+      await apiPost({
+        action: 'addComment',
+        targetType: activeCommentTarget.targetType,
+        targetId: activeCommentTarget.targetId,
+        targetOwnerId: activeCommentTarget.targetOwnerId,
+        parentId: activeReplyParentId,
+        authorId: currentUser.id,
+        authorName: currentUser.name,
+        authorAvatar: currentUser.avatar || '',
+        text
+      });
+
+      cancelReply();
+      await syncAllData(false);
+      renderCommentsList();
+    }
+
+    function renderReels() {
+      const list = document.getElementById('reelsFeedList');
+      const reels = appState.reels || [];
+      if (reels.length === 0) {
+        list.innerHTML = `<div style="padding:120px 20px;text-align:center;color:#bbb;">Ainda não há Reels publicados. Toca na câmara acima para publicar um vídeo curto!</div>`;
+        return;
+      }
+
+      list.innerHTML = reels.map(r => {
+        const cmts = (appState.comments || []).filter(c => String(c.targetId) === String(r.id));
+        return `
+          <div class="reel-card">
+            ${r.videoUrl
+              ? `<video class="reel-video" src="${r.videoUrl}" controls loop playsinline></video>`
+              : `<div style="padding:24px;text-align:center;">${r.title}</div>`
+            }
+            <div class="reel-side-actions">
+              <button class="reel-side-btn" onclick="likeItem('reel', '${r.id}')">
+                <span style="font-size:26px;">👍</span>
+                <span>${r.likes || 0}</span>
+              </button>
+              <button class="reel-side-btn" onclick="openCommentsSheet('reel', '${r.id}', '${r.authorId}')">
+                <span style="font-size:26px;">💬</span>
+                <span>${cmts.length}</span>
+              </button>
+              <button class="reel-side-btn" onclick="shareReelToChat('${r.id}')">
+                <span style="font-size:26px;">↗</span>
+                <span>Partilhar</span>
+              </button>
+            </div>
+            <div class="reel-bottom-info">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                ${renderAvatarHtml(r, 'avatar-sm')}
+                <strong>${r.authorName}</strong>
+              </div>
+              <div style="font-size:14px;">${r.title || ''}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterFriendsTab(mode) {
+      friendsSubFilter = mode;
+      ['online', 'suggestions', 'myfriends'].forEach(k => {
+        document.getElementById('chip-' + k).classList.remove('active');
+      });
+      if (mode === 'all') document.getElementById('chip-online').classList.add('active');
+      if (mode === 'suggestions') document.getElementById('chip-suggestions').classList.add('active');
+      if (mode === 'myfriends') document.getElementById('chip-myfriends').classList.add('active');
+      renderFriends();
+    }
+
+    function renderFriends() {
+      const reqs = appState.friendRequests || [];
+      document.getElementById('reqCountLabel').textContent = reqs.length > 0 ? `(${reqs.length})` : '';
+
+      const reqList = document.getElementById('friendRequestsList');
+      reqList.innerHTML = reqs.length === 0
+        ? `<div style="color:var(--text-muted);font-size:14px;">Sem pedidos pendentes.</div>`
+        : reqs.map(r => `
+          <div class="friend-row">
+            ${renderAvatarHtml({ name: r.fromName, avatar: r.fromAvatar }, 'avatar-lg')}
+            <div style="flex:1;">
+              <div style="font-weight:700;font-size:16px;">${r.fromName}</div>
+              <div style="font-size:12px;color:var(--text-muted);">${formatTimeAgo(r.createdAt)}</div>
+              <div class="friend-actions">
+                <button class="btn btn-primary" onclick="respondRequest('${r.id}', true)">Confirmar</button>
+                <button class="btn btn-secondary" onclick="respondRequest('${r.id}', false)">Eliminar</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+      const myFriendIds = new Set();
+      (appState.friends || []).forEach(f => {
+        if (String(f.userA) === String(currentUser.id)) myFriendIds.add(String(f.userB));
+        if (String(f.userB) === String(currentUser.id)) myFriendIds.add(String(f.userA));
+      });
+
+      const otherUsers = (appState.users || []).filter(u => String(u.id) !== String(currentUser.id));
+      const sugList = document.getElementById('friendSuggestionsList');
+
+      const filteredUsers = friendsSubFilter === 'myfriends'
+        ? otherUsers.filter(u => myFriendIds.has(String(u.id)))
+        : otherUsers;
+
+      sugList.innerHTML = filteredUsers.length === 0
+        ? `<div style="color:var(--text-muted);font-size:14px;">Nenhum utilizador encontrado nesta secção.</div>`
+        : filteredUsers.map(u => {
+          const isFriend = myFriendIds.has(String(u.id));
+          return `
+            <div class="friend-row">
+              ${renderAvatarHtml(u, 'avatar-lg')}
+              <div style="flex:1;">
+                <div style="font-weight:700;font-size:16px;">${u.name}</div>
+                <div style="font-size:13px;color:var(--text-muted);">@${u.username}</div>
+                <div class="friend-actions">
+                  ${isFriend
+                    ? `<button class="btn btn-secondary" onclick="openDirectChat('${u.id}')">💬 Enviar mensagem</button>`
+                    : `<button class="btn btn-primary" onclick="sendFriendRequest('${u.id}', '${u.name.replace(/'/g, '')}')">Adicionar amigo</button>
+                       <button class="btn btn-secondary" onclick="openDirectChat('${u.id}')">Mensagem</button>`
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+    }
+
+    async function sendFriendRequest(toId, toName) {
+      await apiPost({
+        action: 'sendFriendRequest',
+        fromId: currentUser.id,
+        fromName: currentUser.name,
+        fromAvatar: currentUser.avatar || '',
+        toId,
+        toName
+      });
+      alert('Pedido de amizade enviado para ' + toName + '!');
+      syncAllData(false);
+    }
+
+    async function respondRequest(requestId, accept) {
+      await apiPost({
+        action: 'respondFriendRequest',
+        requestId,
+        accept,
+        actorId: currentUser.id,
+        actorName: currentUser.name,
+        actorAvatar: currentUser.avatar || ''
+      });
+      syncAllData(false);
+    }
+
+    function renderMessagesList() {
+      const otherUsers = (appState.users || []).filter(u => String(u.id) !== String(currentUser.id));
+      const notes = (appState.posts || []).filter(p => p.type === 'note');
+
+      const notesEl = document.getElementById('notesStrip');
+      const myNote = notes.find(n => String(n.authorId) === String(currentUser.id));
+      let notesHtml = `
+        <div class="note-item" onclick="openCreateModal('note')">
+          <div class="note-bubble">${myNote ? myNote.text : 'Partilha uma nota'}</div>
+          ${renderAvatarHtml(currentUser, 'avatar-lg')}
+          <span style="font-size:12px;margin-top:4px;color:var(--text-muted);">A tua nota</span>
+        </div>
+      `;
+
+      notesHtml += otherUsers.map(u => {
+        const uNote = notes.find(n => String(n.authorId) === String(u.id));
+        return `
+          <div class="note-item" onclick="openDirectChat('${u.id}')">
+            ${uNote ? `<div class="note-bubble">${uNote.text}</div>` : `<div style="height:20px;"></div>`}
+            ${renderAvatarHtml(u, 'avatar-lg')}
+            <div class="online-dot"></div>
+            <span style="font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:66px;">${u.name.split(' ')[0]}</span>
+          </div>
+        `;
+      }).join('');
+      notesEl.innerHTML = notesHtml;
+
+      const convEl = document.getElementById('conversationsList');
+      if (otherUsers.length === 0) {
+        convEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:24px;">Ainda não há outros utilizadores registados para conversar.</div>`;
+        return;
+      }
+
+      convEl.innerHTML = otherUsers.map(u => {
+        const thread = (appState.messages || []).filter(m =>
+          (String(m.senderId) === String(currentUser.id) && String(m.receiverId) === String(u.id)) ||
+          (String(m.senderId) === String(u.id) && String(m.receiverId) === String(currentUser.id))
+        );
+        const lastMsg = thread[thread.length - 1];
+        const preview = lastMsg
+          ? (String(lastMsg.senderId) === String(currentUser.id) ? 'Tu: ' : '') + (lastMsg.text || (lastMsg.mediaUrl ? '📎 Mídia enviada' : ''))
+          : 'Toca para iniciar conversa';
+
+        return `
+          <div class="chat-list-item" onclick="openDirectChat('${u.id}')">
+            ${renderAvatarHtml(u, 'avatar-lg')}
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:16px;">${u.name}</div>
+              <div style="font-size:13px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div>
+            </div>
+            ${lastMsg ? `<span style="font-size:11px;color:var(--text-muted);">${formatTimeAgo(lastMsg.createdAt)}</span>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDirectChat(peerId) {
+      const peer = (appState.users || []).find(u => String(u.id) === String(peerId));
+      if (!peer) return;
+      activeChatPeer = peer;
+      document.getElementById('chatPeerAvatar').innerHTML = renderAvatarHtml(peer, 'avatar-sm');
+      document.getElementById('chatPeerName').textContent = peer.name;
+      document.getElementById('directChatScreen').classList.remove('hidden');
+      renderDirectChatMessages();
+    }
+
+    function closeDirectChat() {
+      document.getElementById('chatCustomizePanel').classList.add('hidden');
+      document.getElementById('directChatScreen').classList.add('hidden');
+      activeChatPeer = null;
+    }
+
+    function renderDirectChatMessages() {
+      if (!activeChatPeer) return;
+      const area = document.getElementById('chatMessagesArea');
+      const thread = (appState.messages || []).filter(m =>
+        (String(m.senderId) === String(currentUser.id) && String(m.receiverId) === String(activeChatPeer.id)) ||
+        (String(m.senderId) === String(activeChatPeer.id) && String(m.receiverId) === String(currentUser.id))
+      );
+
+      let html = `
+        <div class="chat-profile-intro">
+          ${renderAvatarHtml(activeChatPeer, 'avatar-xl')}
+          <strong style="font-size:18px;">${activeChatPeer.name}</strong>
+          <span style="font-size:13px;color:var(--text-muted);">@${activeChatPeer.username} · ChrisDrack</span>
+        </div>
+      `;
+
+      html += thread.map(m => {
+        const isMine = String(m.senderId) === String(currentUser.id);
+        const isVideo = m.mediaType === 'video' || (m.mediaUrl && m.mediaUrl.startsWith('data:video'));
+        return `
+          <div class="msg-row ${isMine ? 'mine' : ''}">
+            ${!isMine ? renderAvatarHtml(activeChatPeer, 'avatar-sm') : ''}
+            <div>
+              ${m.mediaUrl ? `
+                <div class="msg-media-card" style="margin-bottom:${m.text ? '4px' : '0'};">
+                  ${isVideo
+                    ? `<video src="${m.mediaUrl}" controls playsinline></video>`
+                    : `<img src="${m.mediaUrl}" alt="Mídia" />`
+                  }
+                </div>
+              ` : ''}
+              ${m.text ? `<div class="msg-bubble">${m.text}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      area.innerHTML = html;
+      area.scrollTop = area.scrollHeight;
+    }
+
+    async function sendChatMessage(mediaUrl = '', mediaType = '') {
+      if (!activeChatPeer) return;
+      const input = document.getElementById('chatTextInput');
+      const text = input.value.trim();
+      if (!text && !mediaUrl) return;
+      input.value = '';
+
+      await apiPost({
+        action: 'sendMessage',
+        senderId: currentUser.id,
+        senderName: currentUser.name,
+        senderAvatar: currentUser.avatar || '',
+        receiverId: activeChatPeer.id,
+        text,
+        mediaUrl,
+        mediaType
+      });
+
+      await syncAllData(false);
+    }
+
+    async function handleChatMediaSelected(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const isVideo = file.type.startsWith('video/');
+      const raw = await fileToDataUrl(file);
+      const finalData = isVideo ? raw : await compressImageDataUrl(raw, 720, 0.72);
+      await sendChatMessage(finalData, isVideo ? 'video' : 'image');
+      event.target.value = '';
+    }
+
+    function sharePostToChat(postId) {
+      const post = (appState.posts || []).find(p => String(p.id) === String(postId));
+      if (!post) return;
+      switchTab('messages');
+      alert('Escolhe um amigo na lista de Mensagens para enviar a publicação.');
+    }
+
+    function shareReelToChat(reelId) {
+      switchTab('messages');
+      alert('Escolhe um amigo na lista de Mensagens para partilhar este Reel.');
+    }
+
+    function renderNotifications() {
+      const list = document.getElementById('notificationsList');
+      const notifs = appState.notifications || [];
+      if (notifs.length === 0) {
+        list.innerHTML = `<div style="color:var(--text-muted);padding:20px 0;">Sem notificações recentes.</div>`;
+        return;
+      }
+
+      list.innerHTML = notifs.map(n => `
+        <div class="chat-list-item" onclick="handleNotificationClick('${n.type}', '${n.targetId}')">
+          ${renderAvatarHtml({ name: n.actorName, avatar: n.actorAvatar }, 'avatar-lg')}
+          <div style="flex:1;">
+            <div style="font-size:14px;line-height:1.35;">${n.message}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${formatTimeAgo(n.createdAt)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleNotificationClick(type, targetId) {
+      if (type === 'message') openDirectChat(targetId);
+      else if (type === 'friend_request') switchTab('friends');
+      else switchTab('feed');
+    }
+
+    function runSearch() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const area = document.getElementById('searchResultsArea');
+      const users = (appState.users || []).filter(u =>
+        String(u.name || '').toLowerCase().includes(q) || String(u.username || '').toLowerCase().includes(q)
+      );
+      const posts = (appState.posts || []).filter(p =>
+        String(p.text || '').toLowerCase().includes(q) || String(p.authorName || '').toLowerCase().includes(q)
+      );
+
+      area.innerHTML = `
+        <strong style="display:block;margin-bottom:8px;">Pessoas</strong>
+        ${users.map(u => `
+          <div class="chat-list-item" onclick="openDirectChat('${u.id}')">
+            ${renderAvatarHtml(u)}
+            <div>
+              <div style="font-weight:700;">${u.name}</div>
+              <div style="font-size:12px;color:var(--text-muted);">@${u.username}</div>
+            </div>
+          </div>
+        `).join('') || '<div style="color:var(--text-muted);margin-bottom:12px;">Nenhuma pessoa encontrada.</div>'}
+
+        <strong style="display:block;margin:14px 0 8px;">Publicações</strong>
+        ${posts.map(p => `
+          <div class="settings-card" onclick="switchTab('feed')">
+            <strong>${p.authorName}</strong>
+            <p style="font-size:14px;margin-top:4px;">${p.text}</p>
+          </div>
+        `).join('') || '<div style="color:var(--text-muted);">Nenhuma publicação encontrada.</div>'}
+      `;
+    }
+
+    function openSettingsTab(tabKey) {
+      switchTab('settings');
+      ['geral', 'perfil', 'privacidade', 'sobre'].forEach(k => {
+        document.getElementById('spane-' + k).classList.add('hidden');
+        document.getElementById('stab-' + k).classList.remove('active');
+      });
+      document.getElementById('spane-' + tabKey).classList.remove('hidden');
+      document.getElementById('stab-' + tabKey).classList.add('active');
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('cd_dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+    }
+
+    async function saveProfileChanges() {
+      const name = document.getElementById('editProfileName').value.trim();
+      const bio = document.getElementById('editProfileBio').value.trim();
+      const file = document.getElementById('editProfileAvatarFile').files[0];
+
+      let avatar = currentUser.avatar || '';
+      if (file) {
+        const raw = await fileToDataUrl(file);
+        avatar = await compressImageDataUrl(raw, 300, 0.72);
+      }
+
+      const res = await apiPost({
+        action: 'updateProfile',
+        userId: currentUser.id,
+        name: name || currentUser.name,
+        bio,
+        avatar
+      });
+
+      if (res.ok) {
+        currentUser.name = name || currentUser.name;
+        currentUser.bio = bio;
+        currentUser.avatar = avatar;
+        saveAccountLocally(currentUser);
+        updateUserHeaderUI();
+        alert('Perfil atualizado com sucesso!');
+        syncAllData(false);
+      }
+    }
+
+    function openCreateModal(type) {
+      document.getElementById('plusDropdown').classList.add('hidden');
+      currentCreateType = type;
+      const titles = {
+        post: 'Criar publicação',
+        story: 'Criar história',
+        reel: 'Publicar Reel',
+        note: 'Partilhar uma nota'
+      };
+      document.getElementById('createModalTitle').textContent = titles[type] || 'Criar';
+      document.getElementById('createText').value = '';
+      document.getElementById('createFileInput').value = '';
+      document.getElementById('createMediaUrlInput').value = '';
+      document.getElementById('createMediaRow').style.display = type === 'note' ? 'none' : 'block';
+      document.getElementById('createModal').classList.remove('hidden');
+    }
+
+    function closeCreateModal() {
+      document.getElementById('createModal').classList.add('hidden');
+    }
+
+    async function submitCreation() {
+      const text = document.getElementById('createText').value.trim();
+      const file = document.getElementById('createFileInput').files[0];
+      const urlInput = document.getElementById('createMediaUrlInput').value.trim();
+      const btn = document.getElementById('createSubmitBtn');
+
+      if (!text && !file && !urlInput) {
+        alert('Adiciona um texto ou seleciona uma imagem/vídeo.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'A publicar...';
+
+      let mediaUrl = urlInput;
+      let mediaType = urlInput.match(/\.(mp4|webm|mov)/i) ? 'video' : 'image';
+
+      if (file) {
+        const isVideo = file.type.startsWith('video/');
+        mediaType = isVideo ? 'video' : 'image';
+        const raw = await fileToDataUrl(file);
+        mediaUrl = isVideo ? raw : await compressImageDataUrl(raw, 760, 0.72);
+      }
+
+      await apiPost({
+        action: 'createPost',
+        type: currentCreateType,
+        authorId: currentUser.id,
+        authorName: currentUser.name,
+        authorAvatar: currentUser.avatar || '',
+        text,
+        mediaUrl,
+        mediaType
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Publicar';
+      closeCreateModal();
+      await syncAllData(false);
+      if (currentCreateType === 'reel') switchTab('reels');
+      else if (currentCreateType === 'note') switchTab('messages');
+      else switchTab('feed');
+    }
+  </script>
+</body>
+</html>
